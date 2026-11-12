@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
@@ -30,17 +31,17 @@ app.engine("ejs",ejsMate);
 // const mongo_url = "mongodb://127.0.0.1:27017/test"
 const dbUrl = process.env.ATLAS_DB_URL;
 
-main()
-.then(()=>{
-    console.log("connected");
-})
-.catch((err)=>{
-    console.log(err);
-})
+// main()
+// .then(()=>{
+//     console.log("connected");
+// })
+// .catch((err)=>{
+//     console.log(err);
+// })
 
-async function main(){
-    await mongoose.connect(dbUrl)
-};
+// async function main(){
+//     await mongoose.connect(dbUrl)
+// };
 
 const store = MongoStore.create({
     mongoUrl: dbUrl,
@@ -53,17 +54,28 @@ store.on("error", (err)=>{
     console.log("Error in mongo session store", err);
 });
 
-const sessionOptions={
+// const sessionOptions={
+//     store,
+//     secret: "mysupersecret",
+//     resave: false,
+//     saveUninitialized: true,
+//     cookie:{
+//         expires: Date.now() + 7 * 24 * 60 * 60 * 1000,      //now + no. of milisecond in a week
+//         maxAge: 7 * 24 * 60 * 60 * 1000,
+//         httpOnly: true,
+//     }
+// }
+const sessionOptions = {
     store,
-    secret: "mysupersecret",
+    secret: process.env.SECRET,
     resave: false,
     saveUninitialized: true,
-    cookie:{
-        expires: Date.now() + 7 * 24 * 60 * 60 * 1000,      //now + no. of milisecond in a week
+    cookie: {
+        expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
         maxAge: 7 * 24 * 60 * 60 * 1000,
         httpOnly: true,
     }
-}
+};  
 app.get("/",(req,res)=>{
     res.redirect("/listings");
 });
@@ -116,9 +128,23 @@ app.use((err,req,res,next)=>{
     // res.status(statusCode).send(message);
 });
 
-app.listen(8080, ()=>{
-    console.log("listening");
+async function main() {
+    await mongoose.connect(dbUrl);
+
+    console.log("MongoDB connected successfully");
+
+    app.listen(8080, () => {
+        console.log("listening");
+    });
+}
+
+main().catch((err) => {
+    console.error("Startup failed:", err.message);
 });
+
+// app.listen(8080, ()=>{
+//     console.log("listening");
+// });
 
 
 // app.get("/test",async (req,res)=>{
