@@ -1,0 +1,32 @@
+# 🏡 WanderLust 
+
+A full-stack listing web application where users can explore, create, edit, and review property listings.
+
+##  Live Demo
+[Visit WanderLust](https://airbnb-project-9vt6.onrender.com)
+
+## 📸 Screenshots
+
+![WanderLust Homepage](screenshots/homepage.png)
+
+<!-- Add more screenshots if required -->
+
+##  Tech Stack
+- **Frontend:** HTML, CSS, JavaScript, EJS, Bootstrap
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB, Mongoose
+- **Authentication:** Passport.js
+- **Image Storage:** Cloudinary
+- **Maps:** Mapbox
+
+##  Features
+- User authentication and authorization
+- Create, edit, and delete property listings
+- Upload property images
+- Add and manage reviews
+- Interactive maps with Mapbox
+
+##  Author
+**Vaishnavi Shetty**
+
+[GitHub](https://github.com/shettyvaishnavi1406-oss) | [LinkedIn](https://linkedin.com/in/vaishnavi-shetty-129826395)
