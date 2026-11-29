@@ -7,7 +7,7 @@ A full-stack listing web application where users can explore, create, edit, and 
 
 ## 📸 Screenshots
 
-![WanderLust Homepage](screenshots/homepage.png)
+![WanderLust Homepage](Homepage.png)
 
 <!-- Add more screenshots if required -->
 
