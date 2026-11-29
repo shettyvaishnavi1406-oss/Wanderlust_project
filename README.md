@@ -34,6 +34,11 @@ A full-stack listing web application where users can explore, create, edit, and 
 - Add and manage reviews
 - Interactive maps with Mapbox
 
+##  Future Scope
+- **Sorting & Filtering:** Implement sorting and filtering of property listings based on price, location, ratings, etc.
+- **Multiple User Roles:** Introduce roles such as Admin, Host, and Guest with role-based access control.
+- **Booking Functionality:** Integrate Airbnb-like booking features, including date selection, availability checking, reservations, and booking management.
+
 ##  Author
 **Vaishnavi Shetty**
 
