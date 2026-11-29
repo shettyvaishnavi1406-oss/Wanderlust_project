@@ -5,9 +5,17 @@ A full-stack listing web application where users can explore, create, edit, and 
 ##  Live Demo
 [Visit WanderLust](https://airbnb-project-9vt6.onrender.com)
 
-## 📸 Screenshots
-
+## Homepage
 ![WanderLust Homepage](Homepage.png)
+
+## Listing details
+![WanderLust Listing details](Listing.png)
+
+## Authentication
+![WanderLust Signup page](Signup.png)
+
+## Reviews
+![WanderLust Reviews](Review.png)
 
 <!-- Add more screenshots if required -->
 
